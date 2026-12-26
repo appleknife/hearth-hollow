@@ -1,0 +1,6 @@
+# Built page is committed for direct GitHub Pages hosting.
+/shots/*
+!/shots/.gitkeep
+__pycache__/
+.pytest_cache/
+.check.js

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10252b">
+<title>Hearth &amp; Hollow — A Little Shop of Curious Comforts</title>
+<style>
+/* __STYLES__ */
+</style>
+</head>
+<body>
+<div id="app" class="app" data-started="false">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><img data-icon="lamp" alt=""></div>
+      <div class="brand-type">
+        <h1>Hearth <span>&amp;</span> Hollow</h1>
+        <p>A little shop of curious comforts</p>
+      </div>
+    </div>
+    <div class="day-block" aria-label="Today">
+      <span class="eyebrow">Today in the shop</span>
+      <span class="day-name" id="dayLabel">Day 1 · First Light</span>
+    </div>
+    <div class="stats" aria-label="Shop totals">
+      <div class="stat-pill coin-stat" title="Coins — earned by fair sales and used for wares and little dreams.">
+        <img data-icon="coin" alt="" class="stat-ic">
+        <div><span class="stat-label">Coins</span><strong id="coinCount">24</strong></div>
+      </div>
+      <div class="stat-pill warmth-stat" title="Warmth — the neighbourhood’s fondness for your shop.">
+        <span class="heart-ic" aria-hidden="true">♥</span>
+        <div><span class="stat-label">Warmth</span><strong><span id="warmthCount">0</span><small>/ 16</small></strong></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle sound" title="Sound on / off"><span id="soundGlyph" aria-hidden="true">♪</span></button>
+      <button class="icon-btn" id="helpBtn" type="button" aria-label="How to play" title="How to play">?</button>
+      <button class="btn btn-close" id="closeBtn" type="button" title="Close the shop whenever you are ready. No timers."><span aria-hidden="true">☾</span> Close shop</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Your shop">
+      <div class="viewport" id="viewport">
+        <canvas id="gameCanvas" width="640" height="400" role="img" aria-label="A warm pixel-art fantasy curiosity shop seen from above. You stand behind a wooden counter; customers enter by the open door at the bottom.">Your browser does not support the little painted shop.</canvas>
+        <div class="open-chip"><span class="open-dot"></span><span>Open</span><span class="chip-sep">·</span><span>take your time</span></div>
+        <div class="walk-hint" id="walkHint">click the floor or use <kbd>WASD</kbd> to walk</div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="hoverTip" class="hover-tip" aria-hidden="true"></div>
+      </div>
+      <div id="dock" class="dock" aria-live="polite"></div>
+    </section>
+
+    <aside class="sidebar" aria-label="Shop ledger">
+      <div class="tabbar" role="tablist" aria-label="Shop ledger sections">
+        <button class="tab active" type="button" role="tab" id="tab-goods" aria-selected="true" aria-controls="panel-goods" data-tab="goods"><img data-icon="honey_cake" alt=""><span>Goods</span></button>
+        <button class="tab" type="button" role="tab" id="tab-dreams" aria-selected="false" aria-controls="panel-dreams" data-tab="dreams"><img data-icon="prism" alt=""><span>Dreams</span></button>
+        <button class="tab" type="button" role="tab" id="tab-journal" aria-selected="false" aria-controls="panel-journal" data-tab="journal"><img data-icon="local_legends" alt=""><span>Journal</span></button>
+      </div>
+      <div class="tab-panel active" id="panel-goods" role="tabpanel" aria-labelledby="tab-goods"></div>
+      <div class="tab-panel" id="panel-dreams" role="tabpanel" aria-labelledby="tab-dreams"></div>
+      <div class="tab-panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal"></div>
+    </aside>
+  </main>
+</div>
+
+<div id="titleScreen" class="title-screen">
+  <div class="title-inner">
+    <div class="title-lamp"><img data-icon="lamp" alt=""></div>
+    <p class="title-kicker">A very small fantasy shop</p>
+    <h1 class="title-logo">Hearth <span>&amp;</span> Hollow</h1>
+    <div class="title-rule"><span></span><b>✦</b><i>☾</i><b>✦</b><span></span></div>
+    <p class="title-tagline">Know what people need.<br>Make the street a little warmer.</p>
+    <div class="title-buttons">
+      <button id="beginBtn" class="btn-big btn-gold" type="button">Open the Shop</button>
+      <button id="continueBtn" class="btn-big btn-ghost" type="button" hidden>Continue</button>
+    </div>
+    <p class="title-foot" id="titleFoot">No timers &nbsp;·&nbsp; no rent &nbsp;·&nbsp; no losing</p>
+  </div>
+</div>
+
+<div id="modalRoot" class="modal-layer hidden" role="dialog" aria-modal="true"></div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+<noscript>Hearth &amp; Hollow needs JavaScript to open its doors.</noscript>
+<script>
+/* __SCRIPTS__ */
+</script>
+</body>
+</html>
